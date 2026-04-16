@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voidex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body>
+
+  <div class="browser-shell" id="browserShell">
+
+    <!-- Title bar -->
+    <div class="titlebar" id="titlebar">
+      <div class="titlebar-left">
+        <div class="traffic-lights">
+          <span class="tl tl-close" onclick="window.close()" title="Close"></span>
+          <span class="tl tl-min" title="Minimise"></span>
+          <span class="tl tl-max" onclick="toggleFullscreen()" title="Maximise"></span>
+        </div>
+        <span class="brand-name">VOIDEX</span>
+      </div>
+      <div class="titlebar-right">
+        <span class="system-info" id="clock"></span>
+      </div>
+    </div>
+
+    <!-- Tab bar -->
+    <div class="tabbar" id="tabbar">
+      <div class="tabs-scroll" id="tabsScroll"></div>
+      <button class="tab-new-btn" onclick="newTab()" title="New tab">+</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar" id="toolbar">
+      <div class="nav-controls">
+        <button class="nav-btn" id="backBtn" onclick="navBack()" title="Back" disabled>&#8592;</button>
+        <button class="nav-btn" id="fwdBtn"  onclick="navForward()" title="Forward" disabled>&#8594;</button>
+        <button class="nav-btn" id="reloadBtn" onclick="navReload()" title="Reload">&#8635;</button>
+        <button class="nav-btn" onclick="goHome()" title="Home">&#8962;</button>
+      </div>
+      <div class="url-bar-wrap" id="urlBarWrap">
+        <span class="url-icon secure" id="urlIcon" title="Secure connection">&#128274;</span>
+        <input class="url-input" id="urlInput"
+               placeholder="search or type a URL..."
+               onkeydown="urlKeydown(event)"
+               onfocus="urlFocus()"
+               onblur="urlBlur()" />
+        <button class="url-go" onclick="navigate()" title="Go">&#10148;</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="nav-btn" onclick="toggleSidebar()" title="Bookmarks">&#9776;</button>
+        <button class="nav-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="Fullscreen">&#x26F6;</button>
+      </div>
+    </div>
+
+    <!-- Main area -->
+    <div class="main" id="main">
+
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">Bookmarks</div>
+        <div class="sidebar-list" id="bookmarkList"></div>
+        <button class="sidebar-add" onclick="addBookmark()">+ Add current page</button>
+      </div>
+
+      <!-- Iframe viewport -->
+      <div class="viewport" id="viewport">
+
+        <!-- Home screen -->
+        <div class="home" id="homeScreen">
+          <div class="home-inner">
+            <div class="home-logo">
+              <span class="home-logo-v">V</span><span class="home-logo-rest">oidex</span>
+            </div>
+            <p class="home-sub">pitch black. zero noise. powered by Google.</p>
+            <div class="home-search-wrap">
+              <span class="home-search-icon">&#128269;</span>
+              <input class="home-search" id="homeInput"
+                     placeholder="search the void..."
+                     onkeydown="homeKeydown(event)"
+                     autofocus />
+              <button class="home-search-btn" onclick="searchFromHome()">Go</button>
+            </div>
+            <div class="quick-tiles">
+              <div class="tile" onclick="loadUrl('https://google.com/search?igu=1&q=news+today')">
+                <span class="tile-icon">&#128240;</span>
+                <span>News</span>
+              </div>
+              <div class="tile" onclick="loadUrl('https://google.com/search?igu=1&q=weather+Hastings+UK')">
+                <span class="tile-icon">&#9928;</span>
+                <span>Weather</span>
+              </div>
+              <div class="tile" onclick="loadUrl('https://google.com/search?igu=1&q=wikipedia')">
+                <span class="tile-icon">&#128218;</span>
+                <span>Wikipedia</span>
+              </div>
+              <div class="tile" onclick="loadUrl('https://google.com/search?igu=1&q=youtube')">
+                <span class="tile-icon">&#9654;</span>
+                <span>YouTube</span>
+              </div>
+              <div class="tile" onclick="loadUrl('https://google.com/search?igu=1&q=github+trending')">
+                <span class="tile-icon">&#128200;</span>
+                <span>GitHub</span>
+              </div>
+              <div class="tile" onclick="loadUrl('https://google.com/search?igu=1&q=bbc+sport')">
+                <span class="tile-icon">&#9917;</span>
+                <span>Sport</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The actual iframe -->
+        <iframe
+          id="browserFrame"
+          name="browserFrame"
+          sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation"
+          referrerpolicy="no-referrer"
+          title="Voidex browser frame"
+        ></iframe>
+
+        <!-- Loading overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="loading-bar" id="loadingBar"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Status bar -->
+    <div class="statusbar">
+      <span class="status-left" id="statusLeft">Ready</span>
+      <span class="status-right">Voidex 1.0 &nbsp;·&nbsp; Powered by Google</span>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
